@@ -16,20 +16,6 @@ Xin Gu, Bing Fan, Jiali Yao, Zhipeng Zhang, Yan Huang, Cheng Han, Heng Fan<sup>â
 ![ART-STVG](figures/framework.jpeg)
 **Figure:** Overview of our method, which consists of a multimodal encoder for feature extraction and an autoregressive decoder with ***cascade connection*** for target localization frame by frame. Spatial and temporal ***memory banks***, together with ***memory selection***, provide the relevant historical context to each decoder. More details can be seen in the [**paper**](https://arxiv.org/abs/2602.23294).
 
-### From Paper to Code
-
-| Paper | Component | Code |
-| :---- | :---- | :---- |
-| Sec. 3.1 | Multimodal encoder: projection, type and position embeddings, and 6 self-attention blocks over `[appearance, motion, text]` | [`models/grounding_model/modal_encoder.py`](models/grounding_model/modal_encoder.py) |
-| Sec. 3.1 | 2D appearance backbone (ResNet-101), 3D motion backbone (VidSwin-T, frozen, fed frames $i-1$ and $i$), text backbone (RoBERTa-base) | [`vision_model/backbone.py`](models/vision_model/backbone.py), [`vidswin/`](models/vidswin/video_swin_transformer.py), [`language_model/bert.py`](models/language_model/bert.py) |
-| Sec. 3.2 | Autoregressive decoding and the cascade connection, including RoI pooling of the motion feature inside the predicted box | [`models/pipeline.py`](models/pipeline.py) |
-| Sec. 3.3 / 3.4 | Memory-augmented spatial and temporal decoder blocks | [`models/grounding_model/query_decoder.py`](models/grounding_model/query_decoder.py) |
-| Sec. 3.3 | ***Spatial memory selection***: insert the query into the bank, score each memory by similarity to the text feature, keep the top $N_s$ ($N_s=32$) | `update_memory` in [`models/net_utils.py`](models/net_utils.py) |
-| Sec. 3.4 | ***Temporal memory selection***: TextTiling over similarities of adjacent memories, keeping only the event nearest the current frame | `VideoTiling`, `largest_boundary_index` in [`models/net_utils.py`](models/net_utils.py) |
-| Sec. 3.5 | Loss: KL divergence on start and end distributions, smooth L1 and IoU on boxes | [`models/criterion.py`](models/criterion.py) |
-
-Memory selection is applied through the self-attention mask of each decoder block, so an unselected memory is masked out rather than dropped from the bank.
-
 ## Implementation
 
 ### Dataset Preparation
