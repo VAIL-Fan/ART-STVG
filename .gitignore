@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# Experiment outputs
+output/
+outputs/
+*.log
+events.out.tfevents.*
+
+# Data, caches and weights (kept outside the repository)
+data/
+data_cache/
+weights/
+*.pth
+*.pt
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+__MACOSX/

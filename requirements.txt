@@ -1,0 +1,10 @@
+torch
+torchvision
+numpy==1.26.0
+tqdm
+yacs
+timm
+tensorboard
+transformers==4.5.1
+Pillow
+einops
