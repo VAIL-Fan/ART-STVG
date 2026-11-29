@@ -6,7 +6,7 @@ Xin Gu, Bing Fan, Jiali Yao, Zhipeng Zhang, Yan Huang, Cheng Han, Heng Fan<sup>�
 
 ## Illustration of Idea
 
-💡 ***A picture is worth a thousand words!*** <br>Real videos last minutes or even hours, but existing STVG methods must see the whole video at once. Can we instead ground the target by reading the video frame by frame, like a stream? Yes!
+💡 ***One frame at a time is all you need!*** <br>Real videos last minutes or even hours, but existing STVG methods must see the whole video at once. Can we instead ground the target by reading the video frame by frame, like a stream? Yes!
 
 ![ART-STVG](figures/Idea.jpeg)
 **Figure:** Illustration of and comparison between (a) existing (SF-)STVG methods that process all frames in one time, and (b) our ART-STVG that processes one frame at a time and is more suitable for long videos in LF-STVG.
