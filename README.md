@@ -1,8 +1,10 @@
 # Towards Long-Form Spatio-Temporal Video Grounding
 
-🔮 Welcome to the official code repository for [**ART-STVG: Towards Long-Form Spatio-Temporal Video Grounding**](https://arxiv.org/abs/2602.23294), ECCV 2026. We're excited to share our work with you!
+🔮 Welcome to the official code repository of our ART-STVG. We're excited to share our work with you!
 
-Xin Gu, Bing Fan, Jiali Yao, Zhipeng Zhang, Yan Huang, Cheng Han, Heng Fan<sup>†</sup>, Libo Zhang<sup>†</sup> &nbsp;(<sup>†</sup>equal advising and corresponding authors)
+[**ART-STVG: Towards Long-Form Spatio-Temporal Video Grounding**](https://arxiv.org/abs/2602.23294)<br>
+Xin Gu, Bing Fan, Jiali Yao, Zhipeng Zhang, Yan Huang, Cheng Han, Heng Fan<sup>†</sup>, Libo Zhang<sup>†</sup> &nbsp;(<sup>†</sup>equal advising and corresponding authors)<br>
+European Conference on Computer Vision (**ECCV**), 2026.
 
 ## Illustration of Idea
 
